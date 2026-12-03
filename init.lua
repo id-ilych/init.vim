@@ -202,6 +202,10 @@ vim.api.nvim_set_keymap('n', '<Leader>l', ':Telescope find_files<CR>', {})
 vim.api.nvim_set_keymap('n', '<Leader>b', ':Telescope buffers<CR>', {})
 vim.api.nvim_set_keymap('n', '<Leader>;', ':Telescope live_grep<CR>', {})
 
+-- search with * or # (do not jump to next occurence)
+vim.api.nvim_set_keymap('n', '*', '*``', { noremap = true, silent = true })
+vim.api.nvim_set_keymap('n', '#', '#``', { noremap = true, silent = true })
+
 -- ack
 -- start searching for text with reasonable defaults:
 --   -F flag that disables regexp

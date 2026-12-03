@@ -85,8 +85,6 @@ require("lazy").setup({
   'catppuccin/nvim',
   'rafi/awesome-vim-colorschemes',
   'Arkham/vim-tango',
-
-  'github/copilot.vim',
 })
 
 local telescope = require('telescope')
@@ -222,13 +220,6 @@ vim.api.nvim_create_autocmd({'QuickFixCmdPost'}, {
   command = 'botright cw | wincmd p'
 })
 
--- Copilot hotkeys (by default the suggestion is accepted by <Tab> which is annoying when I just want to indent)
-vim.keymap.set('i', '<C-J>', 'copilot#Accept("\\<CR>")', {
-  expr = true,
-  replace_keycodes = false
-})
-vim.g.copilot_no_tab_map = true
-vim.cmd('Copilot disable')
 -- Cycle through color schemes
 local colorschemes = vim.fn.getcompletion("", "color")
 local colorschemes_idx = vim.fn.index(
